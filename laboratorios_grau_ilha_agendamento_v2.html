@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laboratórios Grau Ilha do Governador</title>
+<style>
+:root{
+  --green:#138a4b; --green2:#0f6f3d; --light:#eef9f2; --line:#d7eadf;
+  --text:#17352a; --muted:#6a7d73; --white:#fff; --danger:#b42318;
+}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f5faf7;color:var(--text)}
+header{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;padding:28px 18px;text-align:center}
+header h1{margin:0;font-size:26px} header p{margin:7px 0 0;opacity:.9}
+.wrap{max-width:1050px;margin:22px auto;padding:0 16px}
+.labs{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:20px}
+.lab{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 18px #163c2710}
+.lab h2{margin:0 0 6px;color:var(--green2);font-size:19px}.lab p{margin:0;color:var(--muted);font-size:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 18px #163c2710;margin-bottom:18px}
+.controls{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+button,select,input{font:inherit} button{border:0;border-radius:11px;padding:10px 14px;cursor:pointer}
+.nav{background:var(--light);color:var(--green2);font-weight:700}.primary{background:var(--green);color:#fff;font-weight:700}
+.month{font-size:21px;font-weight:800;text-transform:capitalize}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:16px}
+.dow{font-size:12px;text-align:center;color:var(--muted);font-weight:700;padding:5px}
+.day{min-height:86px;border:1px solid var(--line);border-radius:11px;padding:8px;background:#fbfefc;text-align:left}
+.day.empty{background:transparent;border-color:transparent}.day strong{font-size:13px}.day.selected{outline:2px solid var(--green);background:#effaf3}
+.badge{display:block;margin-top:8px;font-size:11px;background:#dff4e7;color:var(--green2);padding:4px 6px;border-radius:7px}
+.formgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px}
+label{font-size:12px;font-weight:800;color:var(--muted);display:block;margin-bottom:5px}
+input,select,textarea{width:100%;border:1px solid #cfe3d7;border-radius:10px;padding:11px;background:#fff;color:var(--text)}
+textarea{resize:vertical;min-height:90px}
+.turnos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.slot{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfefc}
+.slot b{display:block;margin-bottom:8px;color:var(--green2)}
+.slot button{width:100%;background:var(--green);color:#fff}
+.agenda{margin-top:16px;display:grid;gap:9px}.item{border:1px solid var(--line);border-left:5px solid var(--green);padding:12px;border-radius:10px;background:#fbfefc;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.item small{color:var(--muted)} .remove{background:#fff0ef;color:var(--danger);padding:7px 10px}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+.status{padding:10px 12px;border-radius:10px;background:var(--light);font-size:13px;margin-top:12px}
+@media(max-width:700px){.labs,.formgrid{grid-template-columns:1fr}.grid{gap:4px}.day{min-height:72px;padding:5px}.turnos{grid-template-columns:1fr}.month{font-size:18px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Laboratórios Grau Ilha do Governador</h1>
+  <p>Agendamento de laboratórios • Setembro a Dezembro de 2026</p>
+</header>
+
+<div class="wrap">
+  <section class="labs">
+    <div class="lab"><h2>🩺 Laboratório de Enfermagem</h2><p>Agende aulas práticas e atividades do curso.</p></div>
+    <div class="lab"><h2>☢️ Laboratório de Radiologia</h2><p>Agende aulas práticas e atividades do curso.</p></div>
+  </section>
+
+  <section class="card">
+    <div class="controls">
+      <button class="nav" onclick="changeMonth(-1)">← Anterior</button>
+      <div class="month" id="monthTitle"></div>
+      <button class="nav" onclick="changeMonth(1)">Próximo →</button>
+    </div>
+    <div class="grid" id="calendar"></div>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">Novo agendamento</h2>
+    <div class="formgrid">
+      <div><label>Instrutor</label><input id="name" placeholder="Nome do instrutor"></div>
+      <div><label>Laboratório</label>
+        <select id="lab"><option>Laboratório de Enfermagem</option><option>Laboratório de Radiologia</option></select>
+      </div>
+      <div><label>Data</label><input id="date" type="date" min="2026-09-01" max="2026-12-31"></div>
+    </div>
+    <div class="formgrid" style="margin-top:12px">
+      <div><label>Curso</label>
+        <select id="course">
+          <option value="">Selecione o curso</option>
+          <option>Técnico em Enfermagem</option>
+          <option>Técnico em Administração</option>
+          <option>Técnico em Segurança do Trabalho</option>
+          <option>Técnico em Informática</option>
+          <option>Técnico em Radiologia</option>
+          <option>Bombeiro Civil</option>
+          <option>Corte e Costura</option>
+          <option>Refrigeração</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <div><label>Turma</label><input id="class" placeholder="Ex.: ENF 2026.2"></div>
+      <div><label>Quantidade estimada de alunos</label><input id="students" type="number" min="1" placeholder="Ex.: 30"></div>
+    </div>
+    <div style="margin-top:12px">
+      <label>Solicitação de materiais para a aula</label>
+      <textarea id="materials" rows="4" placeholder="Descreva os materiais necessários para a aula prática, quantidades e observações."></textarea>
+    </div>
+    <div class="turnos">
+      <div class="slot"><b>☀️ Manhã</b><button onclick="book('Manhã')">Agendar</button></div>
+      <div class="slot"><b>🌤️ Tarde</b><button onclick="book('Tarde')">Agendar</button></div>
+      <div class="slot"><b>🌙 Noite</b><button onclick="book('Noite')">Agendar</button></div>
+    </div>
+    <div class="status" id="status">Selecione a data, informe o nome e escolha o turno.</div>
+    <p class="note">
+      A agenda fica salva neste navegador. Para que a confirmação seja enviada automaticamente a um grupo do WhatsApp,
+      é necessário conectar este aplicativo a um serviço autorizado de WhatsApp Business/API ou a um webhook.
+      Esta versão prepara a mensagem e permite enviá-la pelo WhatsApp sem precisar digitar novamente.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-top:0">Agendamentos do dia</h2>
+    <div id="agenda" class="agenda"></div>
+  </section>
+</div>
+
+<script>
+const months=[8,9,10,11], year=2026;
+let currentMonth=8, selectedDate=null;
+let bookings=JSON.parse(localStorage.getItem('grau_lab_bookings')||'[]');
+
+const fmtDate = d => new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'});
+const keyDate = d => d.toISOString().slice(0,10);
+
+function renderCalendar(){
+  const first=new Date(year,currentMonth,1), last=new Date(year,currentMonth+1,0);
+  document.getElementById('monthTitle').textContent=first.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+  const cal=document.getElementById('calendar'); cal.innerHTML='';
+  ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].forEach(x=>{let e=document.createElement('div');e.className='dow';e.textContent=x;cal.appendChild(e)});
+  for(let i=0;i<first.getDay();i++){let e=document.createElement('div');e.className='day empty';cal.appendChild(e)}
+  for(let d=1;d<=last.getDate();d++){
+    const dt=new Date(year,currentMonth,d), ds=keyDate(dt);
+    const e=document.createElement('button'); e.className='day'+(selectedDate===ds?' selected':'');
+    const count=bookings.filter(b=>b.date===ds).length;
+    e.innerHTML='<strong>'+d+'</strong>'+(count?'<span class="badge">'+count+' agendamento(s)</span>':'');
+    e.onclick=()=>{selectedDate=ds;document.getElementById('date').value=ds;renderCalendar();renderAgenda()};
+    cal.appendChild(e);
+  }
+  renderAgenda();
+}
+function changeMonth(dir){currentMonth+=dir;if(currentMonth<8)currentMonth=8;if(currentMonth>11)currentMonth=11;renderCalendar()}
+function book(turno){
+  const name=document.getElementById('name').value.trim();
+  const lab=document.getElementById('lab').value;
+  const date=document.getElementById('date').value;
+  const course=document.getElementById('course').value;
+  const turma=document.getElementById('class').value.trim();
+  const students=document.getElementById('students').value.trim();
+  const materials=document.getElementById('materials').value.trim();
+
+  if(!name||!date||!course||!turma){
+    setStatus('Preencha instrutor, data, curso e turma antes de agendar.');
+    return;
+  }
+  const exists=bookings.some(b=>b.date===date&&b.turno===turno&&b.lab===lab);
+  if(exists){
+    setStatus('Este laboratório já está agendado nesse turno. Escolha outro turno ou data.');
+    return;
+  }
+  const item={id:Date.now(),name,lab,date,turno,course,turma,students,materials};
+  bookings.push(item);
+  localStorage.setItem('grau_lab_bookings',JSON.stringify(bookings));
+  selectedDate=date;
+  renderCalendar();
+
+  const msg=`LABORATÓRIO AGENDADO — GRAU ILHA\n\nInstrutor: ${name}\nLaboratório: ${lab}\nCurso: ${course}\nTurma: ${turma}\nData: ${fmtDate(date)}\nTurno: ${turno}${students?'\nQuantidade de alunos: '+students:''}${materials?'\n\nSOLICITAÇÃO DE MATERIAIS:\n'+materials:''}`;
+  setStatus('Agendamento realizado! A mensagem com os dados da aula e a solicitação de materiais foi preparada para o WhatsApp.');
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+}
+
+function removeBooking(id){bookings=bookings.filter(b=>b.id!==id);localStorage.setItem('grau_lab_bookings',JSON.stringify(bookings));renderCalendar()}
+function renderAgenda(){
+  const date=document.getElementById('date').value||selectedDate;
+  const list=document.getElementById('agenda');
+  if(!date){list.innerHTML='<div class="note">Clique em um dia do calendário para visualizar os agendamentos.</div>';return}
+  const arr=bookings.filter(b=>b.date===date);
+  if(!arr.length){list.innerHTML='<div class="note">Nenhum agendamento para '+fmtDate(date)+'.</div>';return}
+  list.innerHTML=arr.map(b=>`<div class="item"><div><b>${b.turno} — ${b.lab}</b><br><b>Instrutor:</b> ${b.name}<br><b>Curso:</b> ${b.course||'—'} &nbsp; <b>Turma:</b> ${b.turma||'—'}${b.students?'<br><b>Alunos:</b> '+b.students:''}${b.materials?'<br><b>Materiais:</b> '+b.materials.replace(/</g,'&lt;').replace(/>/g,'&gt;'):''}<br><small>${fmtDate(b.date)}</small></div><button class="remove" onclick="removeBooking(${b.id})">Excluir</button></div>`).join('');
+}
+function setStatus(t){document.getElementById('status').textContent=t}
+document.getElementById('date').addEventListener('change',()=>{selectedDate=document.getElementById('date').value;renderCalendar()});
+renderCalendar();
+</script>
+</body>
+</html>
