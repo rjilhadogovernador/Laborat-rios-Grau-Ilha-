@@ -13,7 +13,7 @@
 header{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;padding:28px 18px;text-align:center}
 header h1{margin:0;font-size:26px} header p{margin:7px 0 0;opacity:.9}
 .wrap{max-width:1050px;margin:22px auto;padding:0 16px}
-.labs{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:20px}
+.labs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
 .lab{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 18px #163c2710}
 .lab h2{margin:0 0 6px;color:var(--green2);font-size:19px}.lab p{margin:0;color:var(--muted);font-size:14px}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 18px #163c2710;margin-bottom:18px}
@@ -37,8 +37,12 @@ textarea{resize:vertical;min-height:90px}
 .agenda{margin-top:16px;display:grid;gap:9px}.item{border:1px solid var(--line);border-left:5px solid var(--green);padding:12px;border-radius:10px;background:#fbfefc;display:flex;justify-content:space-between;gap:10px;align-items:center}
 .item small{color:var(--muted)} .remove{background:#fff0ef;color:var(--danger);padding:7px 10px}
 .note{font-size:12px;color:var(--muted);line-height:1.5}
+.status-badge{display:inline-block;margin-top:7px;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:800}
+.status-confirmado{background:#dff4e7;color:#12683b}
+.status-analise{background:#fff3cd;color:#8a5a00}
+
 .status{padding:10px 12px;border-radius:10px;background:var(--light);font-size:13px;margin-top:12px}
-@media(max-width:700px){.labs,.formgrid{grid-template-columns:1fr}.grid{gap:4px}.day{min-height:72px;padding:5px}.turnos{grid-template-columns:1fr}.month{font-size:18px}}
+@media(max-width:900px){.labs{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}} @media(max-width:700px){.labs,.formgrid{grid-template-columns:1fr}.grid{gap:4px}.day{min-height:72px;padding:5px}.turnos{grid-template-columns:1fr}.month{font-size:18px}}
 </style>
 </head>
 <body>
@@ -48,9 +52,22 @@ textarea{resize:vertical;min-height:90px}
 </header>
 
 <div class="wrap">
+  <section class="card" style="margin-bottom:18px">
+    <h2 style="margin-top:0">Como usar o aplicativo</h2>
+    <div class="note" style="font-size:13px">
+      <b>1.</b> Escolha o laboratório, a data e o turno.<br>
+      <b>2.</b> Informe seu nome, curso, turma e a quantidade estimada de alunos.<br>
+      <b>3.</b> Descreva abaixo os materiais necessários para a aula, quando houver.<br>
+      <b>4.</b> Clique em <b>Agendar</b> no turno desejado e confira a confirmação gerada.<br>
+      <b>5.</b> Ao término do preenchimento, <b>encaminhe a mensagem de confirmação do agendamento para os Avisos da Comunidade</b>.<br>
+      <b>6.</b> A solicitação de materiais será enviada para avaliação da coordenação. Aguarde o <b>OK da coordenação</b> antes da aula.
+    </div>
+  </section>
+
   <section class="labs">
     <div class="lab"><h2>🩺 Laboratório de Enfermagem</h2><p>Agende aulas práticas e atividades do curso.</p></div>
     <div class="lab"><h2>☢️ Laboratório de Radiologia</h2><p>Agende aulas práticas e atividades do curso.</p></div>
+    <div class="lab"><h2>💻 Laboratório de Informática</h2><p>Agende aulas práticas e atividades do curso de informática.</p></div>
   </section>
 
   <section class="card">
@@ -67,7 +84,7 @@ textarea{resize:vertical;min-height:90px}
     <div class="formgrid">
       <div><label>Instrutor</label><input id="name" placeholder="Nome do instrutor"></div>
       <div><label>Laboratório</label>
-        <select id="lab"><option>Laboratório de Enfermagem</option><option>Laboratório de Radiologia</option></select>
+        <select id="lab"><option>Laboratório de Enfermagem</option><option>Laboratório de Radiologia</option><option>Laboratório de Informática</option></select>
       </div>
       <div><label>Data</label><input id="date" type="date" min="2026-09-01" max="2026-12-31"></div>
     </div>
@@ -76,10 +93,9 @@ textarea{resize:vertical;min-height:90px}
         <select id="course">
           <option value="">Selecione o curso</option>
           <option>Técnico em Enfermagem</option>
-          <option>Técnico em Administração</option>
-          <option>Técnico em Segurança do Trabalho</option>
           <option>Técnico em Informática</option>
           <option>Técnico em Radiologia</option>
+          <option>Coleta de Sangue</option>
           <option>Bombeiro Civil</option>
           <option>Corte e Costura</option>
           <option>Refrigeração</option>
@@ -93,6 +109,16 @@ textarea{resize:vertical;min-height:90px}
       <label>Solicitação de materiais para a aula</label>
       <textarea id="materials" rows="4" placeholder="Descreva os materiais necessários para a aula prática, quantidades e observações."></textarea>
     </div>
+    <div class="card" style="margin:16px 0 0;box-shadow:none;background:#f8fcf9">
+      <h3 style="margin:0 0 8px;color:var(--green2)">Retorno da Coordenação</h3>
+      <p class="note" style="margin-top:0">Depois de solicitar os materiais, a coordenação poderá registrar o andamento da solicitação.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" class="nav" onclick="requestMaterialReview()">📦 Solicitar análise dos materiais</button>
+        <button type="button" class="primary" onclick="prepareCoordinationOK()">✅ Preparar mensagem de OK para a coordenação</button>
+      </div>
+      <div class="status" id="coordStatus">Status dos materiais: aguardando solicitação. Agendamentos com material extra ficarão <b>EM ANÁLISE</b> até o OK da coordenação.</div>
+    </div>
+
     <div class="turnos">
       <div class="slot"><b>☀️ Manhã</b><button onclick="book('Manhã')">Agendar</button></div>
       <div class="slot"><b>🌤️ Tarde</b><button onclick="book('Tarde')">Agendar</button></div>
@@ -155,25 +181,71 @@ function book(turno){
     setStatus('Este laboratório já está agendado nesse turno. Escolha outro turno ou data.');
     return;
   }
-  const item={id:Date.now(),name,lab,date,turno,course,turma,students,materials};
+
+  const item={
+    id:Date.now(),name,lab,date,turno,course,turma,students,materials,
+    bookingStatus:materials?'Em análise':'Confirmado',
+    materialStatus:materials?'Aguardando análise da coordenação':'Sem solicitação de materiais'
+  };
   bookings.push(item);
   localStorage.setItem('grau_lab_bookings',JSON.stringify(bookings));
   selectedDate=date;
   renderCalendar();
 
-  const msg=`LABORATÓRIO AGENDADO — GRAU ILHA\n\nInstrutor: ${name}\nLaboratório: ${lab}\nCurso: ${course}\nTurma: ${turma}\nData: ${fmtDate(date)}\nTurno: ${turno}${students?'\nQuantidade de alunos: '+students:''}${materials?'\n\nSOLICITAÇÃO DE MATERIAIS:\n'+materials:''}`;
-  setStatus('Agendamento realizado! A mensagem com os dados da aula e a solicitação de materiais foi preparada para o WhatsApp.');
+  const msg=`LABORATÓRIO AGENDADO — GRAU ILHA\n\nInstrutor: ${name}\nLaboratório: ${lab}\nCurso: ${course}\nTurma: ${turma}\nData: ${fmtDate(date)}\nTurno: ${turno}${students?'\nQuantidade de alunos: '+students:''}${materials?'\n\nSOLICITAÇÃO DE MATERIAIS:\n'+materials:''}\n\nORIENTAÇÃO: encaminhar esta confirmação para os Avisos da Comunidade.`;
+
+  setStatus(materials
+    ? 'Agendamento registrado como EM ANÁLISE, aguardando o OK da coordenação sobre os materiais. Encaminhe a confirmação para os Avisos da Comunidade.'
+    : 'Agendamento confirmado! Encaminhe a confirmação para os Avisos da Comunidade.');
+  if(materials) document.getElementById('coordStatus').textContent='Status dos materiais: aguardando análise da coordenação.';
   window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
 }
 
 function removeBooking(id){bookings=bookings.filter(b=>b.id!==id);localStorage.setItem('grau_lab_bookings',JSON.stringify(bookings));renderCalendar()}
+function requestMaterialReview(){
+  const name=document.getElementById('name').value.trim();
+  const lab=document.getElementById('lab').value;
+  const date=document.getElementById('date').value;
+  const course=document.getElementById('course').value;
+  const turma=document.getElementById('class').value.trim();
+  const materials=document.getElementById('materials').value.trim();
+  if(!name||!date||!course||!turma||!materials){
+    setStatus('Preencha instrutor, data, curso, turma e solicitação de materiais.');
+    return;
+  }
+  document.getElementById('coordStatus').textContent='Status dos materiais: solicitação enviada para análise da coordenação.';
+  const msg=`SOLICITAÇÃO DE MATERIAL — GRAU ILHA\n\nInstrutor: ${name}\nLaboratório: ${lab}\nCurso: ${course}\nTurma: ${turma}\nData: ${fmtDate(date)}\n\nMateriais solicitados:\n${materials}\n\nSolicito retorno da coordenação com a disponibilidade dos materiais e o OK para a aula.`;
+  setStatus('Mensagem de solicitação preparada. Encaminhe para a coordenação.');
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+}
+
+function prepareCoordinationOK(){
+  const name=document.getElementById('name').value.trim() || 'Instrutor';
+  const lab=document.getElementById('lab').value;
+  const date=document.getElementById('date').value;
+  const course=document.getElementById('course').value;
+  const turma=document.getElementById('class').value.trim();
+  const materials=document.getElementById('materials').value.trim();
+  const msg=`RETORNO DE COORDENAÇÃO — GRAU ILHA\n\nAula: ${course||'—'} | Turma: ${turma||'—'}\nLaboratório: ${lab}\nData: ${date?fmtDate(date):'—'}\nInstrutor: ${name}\n\nStatus do agendamento: OK\nStatus dos materiais: ${materials?'OK / DISPONIBILIDADE CONFIRMADA':'Sem solicitação de materiais'}`;
+
+  const match = bookings.find(b=>b.date===date && b.name===name && b.lab===lab && b.course===course && b.turma===turma);
+  if(match){
+    match.bookingStatus='Confirmado';
+    match.materialStatus=materials?'OK — disponibilidade confirmada':'Sem solicitação de materiais';
+    localStorage.setItem('grau_lab_bookings',JSON.stringify(bookings));
+    renderCalendar();
+  }
+  document.getElementById('coordStatus').textContent='OK da coordenação registrado. O agendamento agora está CONFIRMADO.';
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+}
+
 function renderAgenda(){
   const date=document.getElementById('date').value||selectedDate;
   const list=document.getElementById('agenda');
   if(!date){list.innerHTML='<div class="note">Clique em um dia do calendário para visualizar os agendamentos.</div>';return}
   const arr=bookings.filter(b=>b.date===date);
   if(!arr.length){list.innerHTML='<div class="note">Nenhum agendamento para '+fmtDate(date)+'.</div>';return}
-  list.innerHTML=arr.map(b=>`<div class="item"><div><b>${b.turno} — ${b.lab}</b><br><b>Instrutor:</b> ${b.name}<br><b>Curso:</b> ${b.course||'—'} &nbsp; <b>Turma:</b> ${b.turma||'—'}${b.students?'<br><b>Alunos:</b> '+b.students:''}${b.materials?'<br><b>Materiais:</b> '+b.materials.replace(/</g,'&lt;').replace(/>/g,'&gt;'):''}<br><small>${fmtDate(b.date)}</small></div><button class="remove" onclick="removeBooking(${b.id})">Excluir</button></div>`).join('');
+  list.innerHTML=arr.map(b=>`<div class="item"><div><b>${b.turno} — ${b.lab}</b><br><b>Instrutor:</b> ${b.name}<br><b>Curso:</b> ${b.course||'—'} &nbsp; <b>Turma:</b> ${b.turma||'—'}${b.students?'<br><b>Alunos:</b> '+b.students:''}${b.materials?'<br><b>Materiais:</b> '+b.materials.replace(/</g,'&lt;').replace(/>/g,'&gt;'):''}<br><small>${fmtDate(b.date)}</small><br><span class="status-badge ${(b.bookingStatus||'').toLowerCase().includes('confirmado')?'status-confirmado':'status-analise'}">${b.bookingStatus||'Em análise'}</span><br><small><b>Materiais:</b> ${b.materialStatus||'—'}</small></div><button class="remove" onclick="removeBooking(${b.id})">Excluir</button></div>`).join('');
 }
 function setStatus(t){document.getElementById('status').textContent=t}
 document.getElementById('date').addEventListener('change',()=>{selectedDate=document.getElementById('date').value;renderCalendar()});
